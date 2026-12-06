@@ -1,0 +1,31 @@
+name: check
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+      - name: mtb
+        run: go install github.com/ideamans/mtb/cmd/mtb@latest
+      - name: install every extension from this catalog
+        env:
+          MTB_CONFIG_DIR: ${{ runner.temp }}/mtb
+        run: |
+          mkdir -p "$MTB_CONFIG_DIR"
+          # このチェックアウトの中身をカタログとして使う（main を取り直さない）
+          python3 - <<'PY'
+          import json, os
+          cat = json.load(open('mtb-catalog.json'))
+          rec = {"catalogs": [{"name": cat["name"], "source": {"url": "https://github.com/ideamans/mtb-extensions"}, "catalog": cat}]}
+          json.dump(rec, open(os.path.join(os.environ["MTB_CONFIG_DIR"], "catalogs.json"), "w"))
+          PY
+          for name in $(python3 -c 'import json;print(" ".join(e["name"] for e in json.load(open("mtb-catalog.json"))["extensions"]))'); do
+            mtb extensions install "$name"
+          done
+          mtb version
