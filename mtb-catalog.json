@@ -4,13 +4,13 @@
   "extensions": [
     {
       "name": "mtb-pro",
-      "version": "0.7.0",
+      "version": "0.8.0",
       "description": "What only the admin screen can do, bulk users and LDAP on Movable Type Advanced, migrations that keep IDs and dates, a Data API audit log (needs the MtbPro MT plugin)",
       "descriptionJa": "管理画面でのみ可能な操作、Movable Type Advanced のユーザーの一括処理と LDAP 同期、ID と日時を保った移行、Data API の監査ログ（MT 側に MtbPro プラグインが必要）",
       "source": {
         "git": "https://github.com/ideamans/mtb-plugin-pro",
-        "ref": "v0.7.0",
-        "commit": "84a24694082db502b412e6a882a647be3b23bc29"
+        "ref": "v0.8.0",
+        "commit": "cfef19b2fbe4649570ff8cb2899a2d46aaf629ac"
       },
       "homepage": "https://www.mtbcli.com/"
     }
