@@ -9,6 +9,25 @@ mtb extensions install mtb-pro   # 入れる
 mtb extensions update --all      # 新しくする
 ```
 
+## Claude Code のプラグイン（マーケットプレイス `mtbcli`）
+
+同じリポジトリが、mtb の Claude Code のプラグインのマーケットプレイスも兼ねています（`.claude-plugin/marketplace.json`）。
+
+```
+/plugin marketplace add ideamans/mtb-extensions
+/plugin install mtb@mtbcli
+/plugin install mtb-pro@mtbcli      # mtb Pro を使うとき（コマンドの実行にはライセンスが要る）
+```
+
+| プラグイン | 中身の場所 |
+| --- | --- |
+| `mtb` | `ideamans/mtb` の `plugins/mtb` |
+| `mtb-pro` | `ideamans/mtb-plugin-pro` の `plugins/mtb-pro` |
+
+中身は置かず、各リポジトリの既定のブランチから取ってきます（版はそれぞれの `plugin.json`）。
+説明・キーワードは各 `plugin.json` から写しているので、そちらを変えたらここも揃えます。
+`mtb` は当面 `ideamans/claude-public-plugins`（`mtb@ideamans-plugins`）にも載せたままにします（二重配信）。
+
 ## 形
 
 根の `mtb-catalog.json` だけがカタログです。拡張の中身はここに置かず、どこから取ってくるか（`source`）を書きます。
